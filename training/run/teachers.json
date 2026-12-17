@@ -1,0 +1,11 @@
+{
+ "DEFECT": "/root/autodl-tmp/finetune-2p/teachers/unified/DEFECT.pt",
+ "FOOL": "/root/autodl-tmp/finetune-2p/teachers/unified/FOOL.pt",
+ "IRONCLAD": "/root/autodl-tmp/finetune-2p/teachers/unified/IRONCLAD.pt",
+ "NECROBINDER": "/root/autodl-tmp/finetune-2p/teachers/unified/NECROBINDER.pt",
+ "REGENT": "/root/autodl-tmp/finetune-2p/teachers/unified/REGENT.pt",
+ "SILENT": "/root/autodl-tmp/finetune-2p/teachers/unified/SILENT.pt",
+ "_device": "cuda:1",
+ "_compile": true,
+ "_solo_only": true
+}

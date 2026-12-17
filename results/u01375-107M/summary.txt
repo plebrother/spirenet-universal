@@ -1,0 +1,12 @@
+FOOL             n= 100 win= 43.0% [33.7%, 52.8%]  floor= 43.4  bosses=2.75  decisions=   689  sec/game= 17.6
+DEFECT           n= 100 win= 76.0% [66.8%, 83.3%]  floor= 45.7  bosses=3.42  decisions=   877  sec/game= 22.4
+REGENT           n= 100 win= 84.0% [75.6%, 89.9%]  floor= 47.7  bosses=3.69  decisions=   877  sec/game= 21.9
+SILENT           n= 100 win= 58.0% [48.2%, 67.2%]  floor= 43.6  bosses=3.03  decisions=   901  sec/game= 22.4
+IRONCLAD         n= 100 win= 66.0% [56.3%, 74.5%]  floor= 44.8  bosses=3.22  decisions=   709  sec/game= 18.2
+NECROBINDER      n= 100 win= 56.0% [46.2%, 65.3%]  floor= 42.1  bosses=2.82  decisions=   759  sec/game= 19.1
+FOOL+SILENT      n= 100 win= 11.0% [6.3%, 18.6%]  floor= 36.0  bosses=1.95  decisions=  1249  sec/game= 31.7
+DEFECT+IRONCLAD  n= 100 win= 38.0% [29.1%, 47.8%]  floor= 39.4  bosses=2.59  decisions=  1316  sec/game= 33.9
+NECROBINDER+REGENT n= 100 win= 64.0% [54.2%, 72.7%]  floor= 42.7  bosses=3.22  decisions=  1491  sec/game= 38.5
+DEFECT+REGENT+SILENT n= 100 win= 68.0% [58.3%, 76.3%]  floor= 44.0  bosses=3.43  decisions=  2533  sec/game= 67.0
+FOOL+IRONCLAD+NECROBINDER n= 100 win= 64.0% [54.2%, 72.7%]  floor= 42.7  bosses=3.22  decisions=  1887  sec/game= 48.9
+DEFECT+FOOL+IRONCLAD+NECROBINDER n= 100 win= 67.0% [57.3%, 75.4%]  floor= 43.4  bosses=3.36  decisions=  2823  sec/game= 75.2

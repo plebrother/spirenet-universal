@@ -1,0 +1,12 @@
+FOOL                               n= 90 new= 38.9% old_same_seeds=  0.0% floor 42.3 vs 28.1
+IRONCLAD                           n= 90 new= 68.9% old_same_seeds= 36.7% floor 44.6 vs 35.1
+NECROBINDER                        n= 90 new= 64.4% old_same_seeds=  4.4% floor 43.3 vs 17.3
+DEFECT                             n= 91 new= 71.4% old_same_seeds= 34.1% floor 45.2 vs 39.6
+REGENT                             n= 90 new= 83.3% old_same_seeds= 82.2% floor 47.6 vs 47.1
+SILENT                             n= 90 new= 60.0% old_same_seeds= 23.3% floor 43.3 vs 28.4
+NECROBINDER+REGENT                 n= 89 new= 68.5% old_same_seeds= 49.4% floor 41.1 vs 39.6
+DEFECT+IRONCLAD                    n= 89 new= 65.2% old_same_seeds= 18.0% floor 42.4 vs 34.1
+FOOL+SILENT                        n= 90 new= 18.9% old_same_seeds=  2.2% floor 38.6 vs 23.9
+FOOL+IRONCLAD+NECROBINDER          n= 88 new= 87.5% old_same_seeds= 18.2% floor 45.5 vs 31.5
+DEFECT+REGENT+SILENT               n= 88 new= 85.2% old_same_seeds= 56.8% floor 44.7 vs 44.5
+DEFECT+FOOL+IRONCLAD+NECROBINDER   n= 87 new= 96.6% old_same_seeds= 28.7% floor 45.7 vs 34.5
