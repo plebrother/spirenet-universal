@@ -161,7 +161,7 @@ def chart_4(quad, out: Path):
     ax.set_yticks(range(len(pairs)), lab, fontsize=8.5)
     colorbar(fig, ax)
     titles(ax, "Four-seat win rate, %: one pair of seats by the other pair",
-           "Ascension 10, greedy, 50 fixed seeds per lineup (95 % interval about ±13 points), the model "
+           "Ascension 10, greedy, 50 fixed seeds per lineup (one game = 2 points), the model "
            "plays every seat.\nThe matrix is symmetric, and a lineup appears once for each way of splitting it "
            "into two pairs: 126 lineups in 441 cells.", dx=-130)
     fig.savefig(out / "winrate-4-seat.png", dpi=170, bbox_inches="tight", pad_inches=0.25)

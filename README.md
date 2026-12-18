@@ -97,8 +97,42 @@ Summary of the two-seat results:
 - **Agreement with the training-time panel.** The nine lineups present in both evaluations differ by −3.0 to +7.5
   points, and every sweep value lies inside the training-time 95 % interval.
 
-Three- and four-seat coverage is currently limited to the lineups of the training-time panel below. A four-seat sweep
-(126 lineups × 50 seeds) is pending; the 56 three-seat lineups have not been swept.
+### Lineup sweep: four seats
+
+All 126 four-seat lineups, 50 seeds each (6,300 games), run on 2026-12-17 and 2026-12-18 on the same workstation
+under the same protocol. Per-lineup and per-game data are in the same two files as above.
+
+![Win rate for every four-seat lineup](results/sweep/winrate-4-seat.png)
+
+Each axis lists the 21 unordered pairs of characters; a cell is the lineup formed by its row pair and its column pair.
+The matrix is symmetric, and a lineup appears once for each way of splitting it into two pairs.
+
+![Four-seat win rate by number of copies of a character](results/sweep/winrate-4-seat-by-copies.png)
+
+- **Range.** 82.0 % (Fool × 3 + Silent) to 100 % (11 lineups); 95.0 % pooled over the 126 lineups (5,982 of 6,300,
+  95 % interval 94.4–95.5); median lineup 96 %. 119 of the 126 lineups are at or above 90 %.
+- **Resolution.** With 50 games per lineup one game is 2 points, and the 95 % interval of a single lineup is wide
+  (47 of 50 wins: 83.8–97.9). Most differences between individual lineups are within sampling error; the pooled
+  figures below are the reliable ones.
+- **Per character**, pooled over the 56 lineups containing it (2,800 games each): Necrobinder 96.1 %, Ironclad 95.8 %,
+  Regent 94.9 %, Defect 94.9 %, Silent 94.1 %, Fool 93.9 %. The spread is 2.2 points, against 36.3 points across the
+  same pooling at two seats.
+- **Mirror lineups.** Defect 100 %, Ironclad 98 %, Necrobinder 96 %, Regent 90 %, Silent 88 %, Fool 84 %.
+- **Seat count.** Pooled win rate is 67.7 % at one seat, 62.4 % at two and 95.0 % at four. The lowest four-seat lineup
+  (82.0 %) is within 1.5 points of the highest one- and two-seat lineups (83.0 % and 83.5 %).
+- **Losses.** 318 games are counted as losses: 125 played to a defeat (98 of them on floors 45–48, the last floors of a
+  run) and 193 abnormal terminations.
+- **Abnormal terminations.** 193 of 6,300 games (3.1 %): 190 host aborts (188 `AbortReason.HandlerFault`, one
+  `GameTaskFault`, one `Stall`) and 3 games stopped by the stall watchdog. 161 of the 190 aborts occurred on floors
+  45–48. Aborts are concentrated on few seeds: two of the 50 seeds account for 107 of them (aborted in 57 and 50 of
+  the 126 lineups), and 26 seeds have none. 104 lineups have at least one aborted game (maximum 5). All 193 are
+  counted as losses.
+- **Episode length.** Mean 2,920 decisions, 95th percentile 3,618, maximum 5,094 (watchdog-stopped games excluded).
+- **Agreement with the training-time panel.** Defect + Fool + Ironclad + Necrobinder: 98 % (49 of 50) in the sweep,
+  97 % (100 seeds) in the training-time panel.
+
+The 56 three-seat lineups were not swept; three-seat results are limited to the two lineups of the training-time
+panel below.
 
 ### Training-time panel
 
@@ -302,9 +336,8 @@ fallbacks.
 - **Win-probability and floors-remaining heads are miscalibrated on multi-seat frames.** At floor 1 of a four-seat run
   the heads output P(win) ≈ 0.5 % and about 16 floors remaining; the value head and the policy are unaffected. Cause:
   `rollout.max_pending_steps = 1536`. Episodes longer than this limit have their early segments released before the
-  outcome is known, with the win/floors targets masked, while two-seat episodes average about 1,500 decisions (maximum 2,688 in the sweep) and four-seat episodes
-  about 2,900. These two
-  outputs should not be displayed for multi-seat games. For a new run, set `max_pending_steps` above the longest
+  outcome is known, with the win/floors targets masked, while two-seat episodes average about 1,500 decisions
+  (maximum 2,688 in the sweep) and four-seat episodes about 2,900 (maximum 5,094). These two outputs should not be displayed for multi-seat games. For a new run, set `max_pending_steps` above the longest
   episode (at least 3,500 for four seats).
 - **Solo Fool and Necrobinder** (36.0 % and 60.5 %) are far below their teachers (69.0 % and 82.0 %) and regressed
   during the teacher-coefficient decay. A checkpoint from before the decay exists but has not been evaluated and is
@@ -315,7 +348,8 @@ fallbacks.
   (`PUBLIC_INPUTS_V2` not set). Upstream's trainer appears to set this bit when the tokenizer requires it, in which
   case the discrepancy has no effect; this was not verified. Stage 2 used 15131.
 - **Host aborts** count as losses and affect multi-seat lineups more than solo (0 of 1,200 solo games, 18 of 4,200
-  two-seat games in the sweep; 2 of 100 four-seat games in the training-time panel).
+  two-seat games and 193 of 6,300 four-seat games in the sweep). In the four-seat sweep abnormal terminations
+  outnumber played-out defeats (193 against 125).
 - **Greedy evaluation is not bit-reproducible across machines.** Replaying 18 seeds on a different GPU reproduced the
   outcome of 17 games, with different decision counts. Win rates are comparable; individual games are not.
 - **All results are self-play**, with the network controlling every seat. Win rates with human teammates have not
@@ -325,7 +359,7 @@ fallbacks.
 
 ```
 weights/             released checkpoint and its SHA-256
-results/sweep/       lineup sweep: per-lineup table, per-game records, chart, and the two scripts that produced them
+results/sweep/       lineup sweep: per-lineup table, per-game records, charts, and the two scripts that produced them
 results/<tag>/       training-time panel summaries for each checkpoint in the progression table;
                      per-game records for the released checkpoint
 training/run/        stage-2 run configuration, teacher map, evaluation seed list
