@@ -78,7 +78,7 @@ def load(seats: int) -> dict[str, dict]:
             a["games"] += 1
             a["wins"] += bool(g["win"])
             a["floor"] += g["floor"]
-            a["aborted"] += g["result"] not in ("win", "loss")   # host gave up on the game; counted as not won
+            a["aborted"] += g["result"] not in ("win", "loss")   # host gave up on the game; counted as a loss
             slim.append({"seats": seats, "lineup": key(g["lineup"].split("+")), "seed": g["seed"],
                          "result": g["result"], "floor": g["floor"], "decisions": g["decisions"]})
     want = [key(c) for c in itertools.combinations_with_replacement(CHARS, seats)]

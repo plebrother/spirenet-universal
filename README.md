@@ -27,8 +27,8 @@ SpireNet author.
   Command: `spire.habit_eval --habit baseline --commit-select on --rules-mode free`.
 - **Seeds:** a fixed list of 200 ([`training/run/eval-seeds-200.json`](training/run/eval-seeds-200.json)). An
   N-game evaluation uses the first N seeds, so all lineups are compared on identical seeds.
-- **Statistics:** win rate over N games with the 95 % Wilson score interval. Games aborted by the host stay in the
-  denominator as non-wins.
+- **Statistics:** win rate over N games with the 95 % Wilson score interval. Games that end abnormally (host abort
+  or stall-watchdog termination) are counted as losses; no game is excluded.
 
 ### Lineup sweep: one and two seats
 
@@ -93,7 +93,7 @@ Summary of the two-seat results:
   than solo; the sign depends on the character.
 - **Abnormal terminations.** None in the 1,200 solo games. 18 of the 4,200 two-seat games (0.4 %): 17 host aborts
   (`AbortReason.HandlerFault`, an exception in the host while building a decision) and one game stopped by the
-  stall watchdog after 37,937 decisions in an act-2 boss fight. All 18 are counted as non-wins.
+  stall watchdog after 37,937 decisions in an act-2 boss fight. All 18 are counted as losses.
 - **Agreement with the training-time panel.** The nine lineups present in both evaluations differ by −3.0 to +7.5
   points, and every sweep value lies inside the training-time 95 % interval.
 
@@ -314,7 +314,7 @@ fallbacks.
 - **Stage-1 host flags.** The Regent fine-tune ran its hosts with `reset_flags = 6939` instead of 15131
   (`PUBLIC_INPUTS_V2` not set). Upstream's trainer appears to set this bit when the tokenizer requires it, in which
   case the discrepancy has no effect; this was not verified. Stage 2 used 15131.
-- **Host aborts** count as non-wins and affect multi-seat lineups more than solo (0 of 1,200 solo games, 18 of 4,200
+- **Host aborts** count as losses and affect multi-seat lineups more than solo (0 of 1,200 solo games, 18 of 4,200
   two-seat games in the sweep; 2 of 100 four-seat games in the training-time panel).
 - **Greedy evaluation is not bit-reproducible across machines.** Replaying 18 seeds on a different GPU reproduced the
   outcome of 17 games, with different decision counts. Win rates are comparable; individual games are not.
